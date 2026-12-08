@@ -266,6 +266,13 @@ section[id] {
   display: flex;
 }
 
+/* Four cards: two rows of two rather than three and one. */
+@media (min-width: 44rem) {
+  .cards-quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -547,6 +554,52 @@ section[id] {
   stroke: var(--amber);
   stroke-width: 1.5;
   opacity: 0.6;
+}
+
+.ds-zone {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.ds-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.ds-chip {
+  fill: var(--panel);
+  stroke: var(--border);
+}
+
+.ds-chip-on {
+  fill: var(--amber);
+  stroke: none;
+}
+
+.ds-rr {
+  fill: var(--fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.ds-chip-on + .ds-rr {
+  fill: #16181d;
+}
+
+.ds-flow {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+}
+
+.ds-head {
+  fill: var(--amber);
 }
 
 .art-psl {
