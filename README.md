@@ -12,7 +12,8 @@ Plain static HTML and CSS, no build step. To add a project, copy one of the
   `<details class="more">` fold below them. Update the count in its
   `<summary>` when adding to it.
 - Talks with their own video and thumbnail are cards (640×360 JPEG in `img/`);
-  other talks are text rows inside the fold, like the articles.
+  other talks are rows inside the fold, like the articles, with a small
+  thumbnail in front (320×180 JPEG, `link-media` on the link).
 - A recording of a whole session cannot be linked at a timestamp on Zoom, so
   the text says where the talk starts.
 - The meta line warns about anything unexpected behind the link: `in German`,
