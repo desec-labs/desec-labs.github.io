@@ -10,6 +10,8 @@
   --link: #0b6aa8;
   --amber: #ffc107;
   --amber-ink: #8a6200;
+  --amber-soft: #ffecb0;
+  --amber-soft-border: #ffd966;
   --secure: #2e7d32;
   --insecure: #f9a825;
   --dot: #c9c5b8;
@@ -30,6 +32,8 @@
     --border: #2a2f38;
     --link: #6cc4f5;
     --amber-ink: #ffc107;
+    --amber-soft: #3a3114;
+    --amber-soft-border: #6b5613;
     --secure: #43a047;
     --insecure: #f9a825;
     --dot: #3a404b;
@@ -207,7 +211,8 @@ h1 em {
   margin-top: 1.75rem;
 }
 
-.jump a {
+.jump a,
+.more > summary {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -222,18 +227,22 @@ h1 em {
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
-.jump a::after {
+.jump a::after,
+.more > summary::after {
   content: "↓";
   color: var(--amber-ink);
 }
 
 .jump a:hover,
-.jump a:focus-visible {
+.jump a:focus-visible,
+.more > summary:hover,
+.more > summary:focus-visible {
   border-color: var(--amber);
   transform: translateY(1px);
 }
 
-.jump a:focus-visible {
+.jump a:focus-visible,
+.more > summary:focus-visible {
   border-radius: 999px;
 }
 
@@ -430,6 +439,64 @@ section[id] {
 .link:hover .arrow,
 .link:focus-visible .arrow {
   transform: translate(3px, -3px);
+}
+
+/* Links to files on this site point right rather than up and out */
+.link-local:hover .arrow,
+.link-local:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* "N more …" fold: a native <details>, so it needs no script */
+
+.more {
+  margin-top: 1.5rem;
+}
+
+.links + .more {
+  margin-top: 0.25rem;
+}
+
+.more > summary {
+  cursor: pointer;
+  list-style: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Closed, the fold is the soft amber call to action; open, it steps back. */
+.more:not([open]) > summary {
+  padding: 0.55rem 1.25rem;
+  border-color: var(--amber-soft-border);
+  background: var(--amber-soft);
+  box-shadow: var(--shadow);
+}
+
+.more:not([open]) > summary:hover,
+.more:not([open]) > summary:focus-visible {
+  border-color: var(--amber);
+  box-shadow: var(--shadow-hover);
+}
+
+.more[open] > summary::after {
+  content: "↑";
+}
+
+.more-open,
+.more[open] .more-closed {
+  display: none;
+}
+
+.more[open] .more-open {
+  display: inline;
+}
+
+.more > .links {
+  margin-top: 1.5rem;
 }
 
 /* Video thumbnails */
@@ -680,12 +747,15 @@ footer p:first-child {
   .card,
   .arrow,
   .thumb img,
-  .jump a {
+  .jump a,
+  .more > summary {
     transition: none;
   }
 
   .jump a:hover,
-  .jump a:focus-visible {
+  .jump a:focus-visible,
+  .more > summary:hover,
+  .more > summary:focus-visible {
     transform: none;
   }
 
@@ -699,7 +769,9 @@ footer p:first-child {
   .card:hover .arrow,
   .card:focus-visible .arrow,
   .link:hover .arrow,
-  .link:focus-visible .arrow {
+  .link:focus-visible .arrow,
+  .link-local:hover .arrow,
+  .link-local:focus-visible .arrow {
     transform: none;
   }
 }
